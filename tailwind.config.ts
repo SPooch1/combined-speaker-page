@@ -29,8 +29,13 @@ const config: Config = {
         },
         border: "hsl(var(--border))",
         sage: {
-          DEFAULT: "hsl(142, 30%, 50%)",
-          light: "hsl(142, 30%, 95%)",
+          DEFAULT: "hsl(142, 40%, 45%)",
+          light: "hsl(142, 35%, 96%)",
+          dark: "hsl(142, 45%, 35%)",
+        },
+        card: {
+          DEFAULT: "hsl(var(--background))",
+          foreground: "hsl(var(--foreground))",
         },
       },
       borderRadius: {
@@ -39,7 +44,12 @@ const config: Config = {
         sm: "calc(var(--radius) - 4px)",
       },
       fontFamily: {
-        serif: ['Georgia', 'serif'],
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['-apple-system', 'BlinkMacSystemFont', '"Segoe UI"', 'Roboto', '"Helvetica Neue"', 'Arial', 'sans-serif'],
+      },
+      boxShadow: {
+        'soft': '0 2px 15px -3px rgba(0, 0, 0, 0.07), 0 10px 20px -2px rgba(0, 0, 0, 0.04)',
+        'soft-lg': '0 10px 40px -10px rgba(0, 0, 0, 0.1), 0 20px 30px -5px rgba(0, 0, 0, 0.05)',
       },
     },
   },

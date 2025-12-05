@@ -58,14 +58,14 @@ export function TalksSection() {
   };
 
   return (
-    <section id="talks" className="py-20 md:py-28" ref={ref}>
+    <section id="talks" className="py-24 md:py-32 bg-background" ref={ref}>
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-20">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-3xl md:text-4xl font-serif font-semibold text-foreground mb-6"
+            className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6"
           >
             Signature Talks & Workshops
           </motion.h2>
@@ -73,7 +73,7 @@ export function TalksSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-lg text-muted-foreground"
+            className="text-lg md:text-xl text-muted-foreground leading-relaxed"
           >
             Each session is customizable to your audience and outcomes, designed to deliver
             practical tools your audience can use immediately.
@@ -88,40 +88,40 @@ export function TalksSection() {
               animate={isInView ? { opacity: 1, y: 0 } : {}}
               transition={{ duration: 0.5, delay: 0.2 + index * 0.1 }}
             >
-              <Card className="h-full bg-card border-border/50 hover:shadow-lg transition-shadow duration-300">
-                <CardHeader className="pb-4">
-                  <CardTitle className="font-serif text-xl">
+              <Card className="h-full bg-white border border-border/60 hover:shadow-soft-lg transition-all duration-300 transform hover:-translate-y-1 rounded-2xl overflow-hidden">
+                <CardHeader className="pb-4 bg-gradient-to-br from-sage-light/40 to-transparent">
+                  <CardTitle className="font-serif text-2xl font-bold text-foreground">
                     {talk.title}
                   </CardTitle>
-                  <p className="text-primary font-medium text-sm">
+                  <p className="text-sage-dark font-semibold text-base mt-2">
                     {talk.tagline}
                   </p>
                 </CardHeader>
-                <CardContent className="space-y-6">
+                <CardContent className="space-y-6 pt-6">
                   <div>
-                    <h4 className="font-semibold text-foreground mb-3 text-sm">
+                    <h4 className="font-bold text-foreground mb-4 text-sm uppercase tracking-wide">
                       What Attendees Will Learn:
                     </h4>
-                    <ul className="space-y-2">
+                    <ul className="space-y-3">
                       {talk.bullets.map((bullet, i) => (
                         <li
                           key={i}
-                          className="text-sm text-muted-foreground flex items-start gap-2"
+                          className="text-sm text-muted-foreground flex items-start gap-3 leading-relaxed"
                         >
-                          <span className="w-1.5 h-1.5 rounded-full bg-primary mt-2 flex-shrink-0" />
+                          <span className="w-1.5 h-1.5 rounded-full bg-sage-dark mt-2 flex-shrink-0" />
                           {bullet}
                         </li>
                       ))}
                     </ul>
                   </div>
 
-                  <div className="pt-4 border-t border-border/50 space-y-2">
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Users className="h-4 w-4" />
-                      <span>{talk.audience}</span>
+                  <div className="pt-5 border-t border-border/60 space-y-3">
+                    <div className="flex items-start gap-3 text-sm text-muted-foreground">
+                      <Users className="h-5 w-5 text-sage-dark flex-shrink-0 mt-0.5" />
+                      <span className="leading-relaxed">{talk.audience}</span>
                     </div>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <Clock className="h-4 w-4" />
+                    <div className="flex items-center gap-3 text-sm font-semibold text-foreground">
+                      <Clock className="h-5 w-5 text-sage-dark flex-shrink-0" />
                       <span>{talk.format}</span>
                     </div>
                   </div>
@@ -135,15 +135,15 @@ export function TalksSection() {
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
           transition={{ duration: 0.5, delay: 0.5 }}
-          className="text-center"
+          className="text-center mt-12"
         >
           <Button
             size="lg"
             onClick={scrollToContact}
-            className="bg-accent hover:bg-accent/90 text-accent-foreground"
+            className="bg-gradient-to-r from-sage-dark to-sage hover:from-sage hover:to-sage-dark text-white text-lg px-10 py-6 h-auto shadow-soft-lg hover:shadow-xl transition-all duration-300 transform hover:scale-105 rounded-xl font-semibold"
           >
             Invite Me to Speak
-            <ArrowRight className="ml-2 h-4 w-4" />
+            <ArrowRight className="ml-2 h-5 w-5" />
           </Button>
         </motion.div>
       </div>

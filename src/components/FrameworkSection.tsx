@@ -51,14 +51,14 @@ export function FrameworkSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="framework" className="py-20 md:py-28 bg-sage-light" ref={ref}>
+    <section id="framework" className="py-24 md:py-32 bg-gradient-to-b from-background to-sage-light/40" ref={ref}>
       <div className="container mx-auto px-6">
-        <div className="max-w-3xl mx-auto text-center mb-16">
+        <div className="max-w-3xl mx-auto text-center mb-20">
           <motion.h2
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5 }}
-            className="text-3xl md:text-4xl font-serif font-semibold text-foreground mb-6"
+            className="text-4xl md:text-5xl font-serif font-bold text-foreground mb-6"
           >
             The Bending the Baseline Framework
           </motion.h2>
@@ -66,7 +66,7 @@ export function FrameworkSection() {
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-lg text-muted-foreground"
+            className="text-lg md:text-xl text-muted-foreground leading-relaxed"
           >
             A practical approach to making change stick—across health, wealth, and stress.
           </motion.p>
@@ -80,20 +80,20 @@ export function FrameworkSection() {
                 initial={{ opacity: 0, y: 30 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.2 + index * 0.15 }}
-                className="relative"
+                className="relative group"
               >
-                <Card className="bg-background h-full">
+                <Card className="bg-white h-full border border-border/60 shadow-soft hover:shadow-soft-lg transition-all duration-300 transform hover:-translate-y-1 rounded-2xl overflow-hidden">
                   <CardContent className="p-8 text-center">
-                    <div className="text-xs font-semibold text-primary tracking-widest mb-4">
-                      {step.number}
+                    <div className="inline-block px-4 py-1.5 rounded-full bg-sage/10 text-xs font-bold text-sage-dark tracking-widest mb-5">
+                      STEP {step.number}
                     </div>
-                    <div className="w-16 h-16 rounded-full bg-sage-light border-2 border-primary/20 flex items-center justify-center mx-auto mb-6">
-                      <step.icon className="h-7 w-7 text-primary" />
+                    <div className="w-20 h-20 rounded-2xl bg-gradient-to-br from-sage/20 to-sage/5 flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform duration-300">
+                      <step.icon className="h-9 w-9 text-sage-dark" />
                     </div>
-                    <h3 className="font-serif text-xl font-semibold mb-4">
+                    <h3 className="font-serif text-2xl font-bold mb-4 text-foreground">
                       {step.title}
                     </h3>
-                    <p className="text-muted-foreground text-sm leading-relaxed">
+                    <p className="text-muted-foreground text-base leading-relaxed">
                       {step.description}
                     </p>
                   </CardContent>
@@ -103,29 +103,29 @@ export function FrameworkSection() {
           </div>
         </div>
 
-        <div className="max-w-4xl mx-auto">
+        <div className="max-w-5xl mx-auto">
           <motion.h3
             initial={{ opacity: 0, y: 20 }}
             animate={isInView ? { opacity: 1, y: 0 } : {}}
             transition={{ duration: 0.5, delay: 0.6 }}
-            className="text-2xl font-serif font-semibold text-foreground mb-8 text-center"
+            className="text-3xl md:text-4xl font-serif font-bold text-foreground mb-12 text-center"
           >
             Applied Across Three Domains
           </motion.h3>
-          <div className="grid md:grid-cols-3 gap-6">
+          <div className="grid md:grid-cols-3 gap-8">
             {domains.map((domain, index) => (
               <motion.div
                 key={domain.title}
                 initial={{ opacity: 0, y: 20 }}
                 animate={isInView ? { opacity: 1, y: 0 } : {}}
                 transition={{ duration: 0.5, delay: 0.7 + index * 0.1 }}
-                className="text-center"
+                className="text-center bg-white rounded-2xl p-8 shadow-soft hover:shadow-soft-lg transition-all duration-300 transform hover:-translate-y-1 border border-border/50"
               >
-                <div className="w-14 h-14 rounded-full bg-background border-2 border-primary/20 flex items-center justify-center mx-auto mb-4">
-                  <domain.icon className="h-6 w-6 text-primary" />
+                <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-sage/20 to-sage/5 flex items-center justify-center mx-auto mb-5">
+                  <domain.icon className="h-7 w-7 text-sage-dark" />
                 </div>
-                <h4 className="font-semibold text-foreground mb-2">{domain.title}</h4>
-                <p className="text-sm text-muted-foreground leading-relaxed">
+                <h4 className="font-serif font-bold text-xl text-foreground mb-3">{domain.title}</h4>
+                <p className="text-base text-muted-foreground leading-relaxed">
                   {domain.description}
                 </p>
               </motion.div>
