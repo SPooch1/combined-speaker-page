@@ -11,17 +11,63 @@ export function ContactSection() {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
   const [email, setEmail] = useState("");
-  const [name, setName] = useState("");
+  const [firstName, setFirstName] = useState("");
+  const [lastName, setLastName] = useState("");
   const [message, setMessage] = useState("");
   const [newsletterEmail, setNewsletterEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleInquiry = (e: React.FormEvent) => {
+  const handleInquiry = async (e: React.FormEvent) => {
     e.preventDefault();
-    // In a real app, this would send to a backend
-    alert("Thank you! I'll be in touch within 2 business days.");
-    setEmail("");
-    setName("");
-    setMessage("");
+    setIsSubmitting(true);
+
+    try {
+      // HubSpot Forms API submission
+      const response = await fetch(
+        `https://api.hsforms.com/submissions/v3/integration/submit/${import.meta.env.VITE_HUBSPOT_PORTAL_ID}/${import.meta.env.VITE_HUBSPOT_FORM_ID}`,
+        {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+          },
+          body: JSON.stringify({
+            fields: [
+              {
+                name: 'firstname',
+                value: firstName,
+              },
+              {
+                name: 'lastname',
+                value: lastName,
+              },
+              {
+                name: 'email',
+                value: email,
+              },
+              {
+                name: 'message',
+                value: message,
+              },
+            ],
+          }),
+        }
+      );
+
+      if (response.ok) {
+        alert("Thank you! I'll be in touch within 2 business days.");
+        setEmail("");
+        setFirstName("");
+        setLastName("");
+        setMessage("");
+      } else {
+        throw new Error('Form submission failed');
+      }
+    } catch (error) {
+      console.error('Error submitting form:', error);
+      alert("Sorry, there was an error submitting the form. Please try again or email directly.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleNewsletter = (e: React.FormEvent) => {
@@ -52,13 +98,22 @@ export function ContactSection() {
               </p>
 
               <form onSubmit={handleInquiry} className="space-y-5">
-                <Input
-                  placeholder="Your name"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  required
-                  className="bg-background h-12 border-border/60 rounded-lg"
-                />
+                <div className="grid grid-cols-2 gap-4">
+                  <Input
+                    placeholder="First name"
+                    value={firstName}
+                    onChange={(e) => setFirstName(e.target.value)}
+                    required
+                    className="bg-background h-12 border-border/60 rounded-lg"
+                  />
+                  <Input
+                    placeholder="Last name"
+                    value={lastName}
+                    onChange={(e) => setLastName(e.target.value)}
+                    required
+                    className="bg-background h-12 border-border/60 rounded-lg"
+                  />
+                </div>
                 <Input
                   type="email"
                   placeholder="Your email"
@@ -77,9 +132,10 @@ export function ContactSection() {
                 />
                 <Button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-sage-dark to-sage hover:from-sage hover:to-sage-dark text-white text-lg h-12 shadow-soft hover:shadow-lg transition-all duration-300 rounded-lg font-semibold"
+                  disabled={isSubmitting}
+                  className="w-full bg-gradient-to-r from-sage-dark to-sage hover:from-sage hover:to-sage-dark text-white text-lg h-12 shadow-soft hover:shadow-lg transition-all duration-300 rounded-lg font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
                 >
-                  Send Inquiry
+                  {isSubmitting ? "Sending..." : "Send Inquiry"}
                   <ArrowRight className="ml-2 h-5 w-5" />
                 </Button>
               </form>
